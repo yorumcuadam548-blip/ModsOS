@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>ModOS | Minecraft Modları</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            margin-top: 10px;
+            color: #cfd8dc;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .mods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .mod-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            transition: 0.3s;
+            backdrop-filter: blur(8px);
+        }
+
+        .mod-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .mod-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .mod-card p {
+            font-size: 0.9rem;
+            color: #dfe6e9;
+            margin-bottom: 15px;
+        }
+
+        .mod-card a {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #00e676;
+            color: #000;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .mod-card a:hover {
+            background: #1bff8a;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #b0bec5;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ModOS</h1>
+    <p>Minecraft Modlarını Keşfet • Seç • Modrinth'e Git</p>
+</header>
+
+<div class="container">
+    <div class="mods">
+
+        <div class="mod-card">
+            <h3>Sodium</h3>
+            <p>FPS artıran, performans odaklı Minecraft optimizasyon modu.</p>
+            <a href="https://modrinth.com/mod/sodium" target="_blank">Modrinth'te Aç</a>
+        </div>
+
+        <div class="mod-card">
+            <h3>Lithium</h3>
+            <p>Sunucu ve tek oyunculu performans iyileştirmeleri sunar.</p>
+            <a href="https://modrinth.com/mod/lithium" target="_blank">Modrinth'te Aç</a>
+        </div>
+
+        <div class="mod-card">
+            <h3>Iris Shaders</h3>
+            <p>Shader desteği ekler, Sodium ile uyumludur.</p>
+            <a href="https://modrinth.com/mod/iris" target="_blank">Modrinth'te Aç</a>
+        </div>
+
+        <div class="mod-card">
+            <h3>Create</h3>
+            <p>Mekanik sistemler, dişliler ve otomasyon modu.</p>
+            <a href="https://modrinth.com/mod/create-fabric" target="_blank">Modrinth'te Aç</a>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+
+</footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<script>
+const cards = document.querySelectorAll('.mod-card');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0) scale(1)";
+        }
+    });
+});
+
+cards.forEach(card => {
+    card.style.opacity = "0";
+    card.style.transform = "translateY(40px) scale(0.95)";
+    card.style.transition = "0.6s ease";
+    observer.observe(card);
+});
+</script>
+<section class="packages">
+    <h2>🎁 Paketler</h2>
+
+    <div class="package-list">
+
+        <div class="package-card">
+            <h3>🪨 Kömür Paket</h3>
+            <span class="price">150₺</span>
+            <p>Bu paketi alırsanız:</p>
+            <ul>
+                <li>✔ Sizin için en iyi <b>3 mod</b> önerilir</li>
+                <li>✔ Performans + kalite odaklı</li>
+            </ul>
+            <button>Satın Al</button>
+        </div>
+
+        <div class="package-card">
+            <h3>🔩 Demir Paket</h3>
+            <span class="price">200₺</span>
+            <p>Bu paketi alırsanız:</p>
+            <ul>
+                <li>✔ Sizin için en iyi <b>5 mod</b> önerilir</li>
+                <li>✔ Oyun tarzına özel seçim</li>
+            </ul>
+            <button>Satın Al</button>
+        </div>
+
+        <div class="package-card best">
+            <h3>💎 Elmas Paket</h3>
+            <span class="price">300₺</span>
+            <p>Bu paketi alırsanız:</p>
+            <ul>
+                <li>✔ Sizin için en iyi <b>7 mod</b> önerilir</li>
+                <li>✔ En üst seviye deneyim</li>
+            </ul>
+            <button>Satın Al</button>
+        </div>
+
+    </div>
+</section>
+
+<style>
+.packages {
+    max-width: 1100px;
+    margin: 80px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.packages h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+.package-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.package-card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 25px;
+    backdrop-filter: blur(10px);
+    transition: 0.4s;
+}
+
+.package-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,255,150,0.25);
+}
+
+.package-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #00e676;
+}
+
+.package-card ul {
+    list-style: none;
+    margin: 20px 0;
+    font-size: 0.95rem;
+}
+
+.package-card li {
+    margin-bottom: 8px;
+}
+
+.package-card button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #00e676;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.package-card button:hover {
+    transform: scale(1.05);
+    background: #1bff8a;
+}
+
+.best {
+    border: 2px solid #00e676;
+}
+</style>
+<style>
+    #snow-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none; /* Kar tanelerine tıklanmasın, alttaki butonlar çalışsın */
+        z-index: 9999;
+    }
+
+    .snowflake {
+        position: absolute;
+        top: -10px;
+        background-color: white;
+        border-radius: 50%;
+        opacity: 0.8;
+        pointer-events: none;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(100vh);
+        }
+    }
+</style>
+
+<div id="snow-container"></div>
+
+<script>
+    function createSnowflake() {
+        const snowContainer = document.getElementById('snow-container');
+        const snowflake = document.createElement('div');
+
+        // Kar tanesinin boyutu (ufak ufak olması için 2-5px arası)
+        const size = Math.random() * 3 + 2 + 'px';
+        const speed = Math.random() * 3 + 2 + 's'; // Düşme hızı
+        const opacity = Math.random();
+
+        snowflake.classList.add('snowflake');
+        snowflake.style.width = size;
+        snowflake.style.height = size;
+        snowflake.style.left = Math.random() * 100 + 'vw';
+        snowflake.style.animationDuration = speed;
+        snowflake.style.opacity = opacity;
+
+        snowContainer.appendChild(snowflake);
+
+        // Ekranın altına ulaşan kar tanesini sil (Belleği yormamak için)
+        setTimeout(() => {
+            snowflake.remove();
+        }, parseFloat(speed) * 1000);
+    }
+
+    // Kar tanesi oluşturma sıklığı (her 100ms'de bir)
+    setInterval(createSnowflake, 100);
+</script>
+<!-- MOD ARAMA ÜSTÜNE SİPARİŞE GİT BUTONU -->
+<div class="search-order-btn">
+  <button onclick="goOrder()">🛒 Siparişe Git</button>
+</div>
+
+
+
+
+
+
+
+    <section class="search">
+    <h2>🔍 Mod Arama</h2>
+    <input type="text" id="searchInput" placeholder="Mod adı yaz..." />
+    <div id="results"></div>
+</section>
+
+<script>
+const input = document.getElementById("searchInput");
+const results = document.getElementById("results");
+
+let timeout = null;
+
+input.addEventListener("input", () => {
+    clearTimeout(timeout);
+    timeout = setTimeout(searchMods, 500);
+});
+
+async function searchMods() {
+    const query = input.value.trim();
+    results.innerHTML = "";
+
+    if (query.length < 2) return;
+
+    const res = await fetch(
+        `https://api.modrinth.com/v2/search?query=${encodeURIComponent(query)}&limit=6`
+    );
+    const data = await res.json();
+
+    data.hits.forEach(mod => {
+        const div = document.createElement("div");
+        div.innerHTML = `
+            <div class="mod-card">
+                <h3>${mod.title}</h3>
+                <p>${mod.description}</p>
+                <a href="https://modrinth.com/mod/${mod.slug}" target="_blank">
+                    Modrinth'te Aç
+                </a>
+            </div>
+        `;
+        results.appendChild(div);
+    });
+}
+</script>
+
+<style>
+.search {
+    max-width: 900px;
+    margin: 80px auto;
+    text-align: center;
+}
+
+.search input {
+    width: 100%;
+    max-width: 400px;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    margin-bottom: 30px;
+}
+
+#results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+</style>
+<!-- ONAY PENCERESİ -->
+<div id="confirmBox" class="confirm-box">
+    <div class="confirm-card">
+        <h3>Emin misin?</h3>
+        <p>Bu paketi satın almak istiyor musun?</p>
+        <div class="confirm-buttons">
+            <button onclick="confirmBuy()">Evet</button>
+            <button onclick="closeConfirm()">Hayır</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let selectedPackage = "";
+
+function openConfirm(packageName) {
+    selectedPackage = packageName;
+    document.getElementById("confirmBox").style.display = "flex";
+}
+
+function closeConfirm() {
+    document.getElementById("confirmBox").style.display = "none";
+}
+
+function confirmBuy() {
+    alert(selectedPackage + " satın alma işlemi başlatıldı!");
+    closeConfirm();
+}
+</script>
+
+<style>
+.confirm-box {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.confirm-card {
+    background: #1e2a32;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    width: 300px;
+}
+
+.confirm-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.confirm-buttons button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.confirm-buttons button:first-child {
+    background: #00e676;
+}
+
+.confirm-buttons button:last-child {
+    background: #ff5252;
+    color: #fff;
+}
+</style>
+<button onclick="openConfirm('Kömür Paket')">Satın Al</button>
+<button onclick="openConfirm('Elmas Paket')">Satın Al</button>
+<button onclick="openConfirm('Demir Paket')">Satın Al</button>
+<section class="auth">
+    <h2>👤 Hesap</h2>
+
+    <div class="auth-box">
+        <input type="email" id="email" placeholder="E-posta">
+        <input type="password" id="password" placeholder="Şifre">
+
+        <button onclick="register()">Kayıt Ol</button>
+        <button onclick="login()">Giriş Yap</button>
+
+        <p id="authMessage"></p>
+    </div>
+</section>
+
+<script>
+function register() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const msg = document.getElementById("authMessage");
+
+    if (!email || !password) {
+        msg.textContent = "Boş alan bırakma";
+        return;
+    }
+
+    localStorage.setItem("modos_user", JSON.stringify({email, password}));
+    msg.textContent = "Kayıt başarılı, giriş yapabilirsin ✅";
+}
+
+function login() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const msg = document.getElementById("authMessage");
+
+    const user = JSON.parse(localStorage.getItem("modos_user"));
+
+    if (!user) {
+        msg.textContent = "Kayıt bulunamadı";
+        return;
+    }
+
+    if (user.email === email && user.password === password) {
+        msg.textContent = "Giriş başarılı 🎉";
+    } else {
+        msg.textContent = "E-posta veya şifre yanlış ❌";
+    }
+}
+</script>
+
+<style>
+.auth {
+    max-width: 400px;
+    margin: 80px auto;
+    text-align: center;
+}
+
+.auth-box {
+    background: rgba(255,255,255,0.08);
+    padding: 30px;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+.auth-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 10px;
+    background: #00e676;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#authMessage {
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+</style>
+<!-- ADMİN PANEL BUTONU -->
+<div id="adminPanel" class="admin-panel" style="display:none;">
+    <button id="adminNameBtn"></button>
+</div>
+
+<script>
+function login() {
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const msg = document.getElementById("authMessage");
+
+    const user = JSON.parse(localStorage.getItem("modos_user"));
+
+    if (!user) {
+        msg.textContent = "Kayıt bulunamadı";
+        return;
+    }
+
+    if (user.email === email && user.password === password) {
+        msg.textContent = "Giriş başarılı 🎉";
+
+        // gmail başını isim yap
+        const username = email.split("@")[0];
+
+        document.getElementById("adminNameBtn").textContent = username;
+        document.getElementById("adminPanel").style.display = "block";
+    } else {
+        msg.textContent = "E-posta veya şifre yanlış ❌";
+    }
+}
+</script>
+
+<style>
+.admin-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+}
+
+#adminNameBtn {
+    background: #2979ff;
+    color: white;
+    font-weight: bold;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 20px rgba(41,121,255,0.4);
+    transition: 0.3s;
+}
+
+#adminNameBtn:hover {
+    transform: scale(1.08);
+    background: #448aff;
+}
+</style>
+<footer>
+
+<section class="recommend">
+  <h2>🧠 Mod Öneri Sistemi</h2>
+
+  <div class="filters">
+    <select id="style">
+      <option value="pvp">PvP</option>
+      <option value="survival">Survival</option>
+      <option value="performance">FPS</option>
+      <option value="tech">Tech</option>
+    </select>
+
+    <select id="loader">
+      <option value="fabric">Fabric</option>
+      <option value="forge">Forge</option>
+      <option value="quilt">Quilt</option>
+    </select>
+
+    <select id="sort">
+      <option value="downloads">En Çok İndirilen</option>
+      <option value="follows">Popüler</option>
+      <option value="newest">Trend</option>
+    </select>
+
+    <button onclick="getMods()">Modları Getir</button>
+  </div>
+
+  <div id="modResults" class="mods"></div>
+</section>
+
+<script>
+async function getMods() {
+  const style = document.getElementById("style").value;
+  const loader = document.getElementById("loader").value;
+  const sort = document.getElementById("sort").value;
+  const results = document.getElementById("modResults");
+
+  results.innerHTML = "Yükleniyor...";
+
+  const queryMap = {
+    pvp: "pvp",
+    survival: "survival",
+    performance: "performance fps",
+    tech: "technology automation"
+  };
+
+  const res = await fetch(
+    `https://api.modrinth.com/v2/search?query=${queryMap[style]}&facets=[["categories:${loader}"]]&index=${sort}&limit=6`
+  );
+
+  const data = await res.json();
+  results.innerHTML = "";
+
+  data.hits.forEach(mod => {
+    const div = document.createElement("div");
+    div.className = "mod-card";
+    div.innerHTML = `
+      <h3>${mod.title}</h3>
+      <p>${mod.description}</p>
+      <a href="https://modrinth.com/mod/${mod.slug}" target="_blank">
+        Modrinth'te Aç
+      </a>
+    `;
+    results.appendChild(div);
+  });
+}
+</script>
+
+<style>
+.recommend {
+  max-width: 1100px;
+  margin: 100px auto;
+  text-align: center;
+}
+
+.filters {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.filters select,
+.filters button {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-weight: bold;
+}
+
+.filters button {
+  background: #2979ff;
+  color: white;
+  cursor: pointer;
+}
+</style>
+© 2026 ModOS • Minecraft Mod Tanıtım Platformu
+<!-- SİPARİŞE GİT → ÖDEME EKRANI -->
+<div id="orderScreen" class="order-screen">
+  <div class="order-card">
+    <h2>🛒 Ödeme</h2>
+
+    <input type="text" placeholder="Ad Soyad">
+    <input type="text" placeholder="Kredi Kartı Numarası">
+    <input type="text" placeholder="Son Kullanma Tarihi (AA/YY)">
+    <input type="text" placeholder="CVV">
+
+    <div class="order-buttons">
+      <button onclick="completeOrder()">Ödemeyi Tamamla</button>
+      <button onclick="closeOrder()">İptal</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function goOrder(){
+  document.getElementById("orderScreen").style.display = "flex";
+}
+function closeOrder(){
+  document.getElementById("orderScreen").style.display = "none";
+}
+function completeOrder(){
+  alert("Ödeme alındı (demo)");
+  closeOrder();
+}
+</script>
+
+<style>
+.order-screen{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+}
+
+.order-card{
+  background:#1e2a32;
+  padding:30px;
+  border-radius:18px;
+  width:320px;
+  text-align:center;
+}
+
+.order-card h2{margin-bottom:20px;}
+
+.order-card input{
+  width:100%;
+  padding:12px;
+  margin-bottom:12px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+}
+
+.order-buttons{
+  display:flex;
+  gap:12px;
+}
+
+.order-buttons button{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.order-buttons button:first-child{background:#00e676;}
+.order-buttons button:last-child{background:#ff5252;color:#fff;}
+</style>
+
+
